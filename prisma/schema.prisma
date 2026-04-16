@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model CloudTemplate {
+  id                Int       @id @default(autoincrement())
+  localTemplateId   Int?
+  name              String
+  description       String?
+  configPath        String
+  thumbnailPath     String?
+  version           Int       @default(1)
+  category          String?
+  tags              String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@map("cloud_templates")
+}
+
+model CloudRenderTask {
+  id           Int       @id @default(autoincrement())
+  taskId       String    @unique
+  templateId   Int
+  status       String
+  inputData    String
+  outputPath   String?
+  outputUrl    String?
+  localEditUrl String?
+  errorMessage String?
+  createdAt    DateTime  @default(now())
+  completedAt  DateTime?
+  expiresAt    DateTime?
+
+  @@map("cloud_render_tasks")
+}

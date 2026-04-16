@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.*
+*.db
+*.db-journal
+prisma/dev.db
+templates/*.json
+templates/*.png
+output/*
+!output/.gitkeep
+.DS_Store
+*.log
