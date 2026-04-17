@@ -1,28 +1,16 @@
 import fs from 'fs/promises';
 import path from 'path';
 import { randomUUID } from 'crypto';
-import { prisma } from '@/config/database.js';
-import { appConfig } from '@/config/app.js';
-import { cleanupConfig } from '@/config/app.js';
+import { prisma } from '../config/database.js';
+import { appConfig } from '../config/app.js';
+import { cleanupConfig } from '../config/app.js';
 import { TemplateService } from './TemplateService.js';
-import { PosterEngine } from '@/engines/PosterEngine.js';
-import type { RenderTask } from '@/types';
+import { PosterEngine } from '../engines/PosterEngine.js';
+import type { RenderTask, RenderTaskResult } from '../types/index.js';
 
 const OUTPUT_DIR = path.join(process.cwd(), 'output');
 const templateService = new TemplateService();
 const posterEngine = new PosterEngine();
-
-export interface RenderTaskResult {
-  taskId: string;
-  templateId: number;
-  status: RenderTask['status'];
-  outputUrl: string | null;
-  outputPath: string | null;
-  localEditUrl: string | null;
-  errorMessage: string | null;
-  createdAt: Date;
-  completedAt: Date | null;
-}
 
 export class RenderService {
   /**

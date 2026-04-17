@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { appConfig } from '@/config/app.js';
+import { appConfig } from '../../config/app.js';
 
 export function authMiddleware(
   req: Request,

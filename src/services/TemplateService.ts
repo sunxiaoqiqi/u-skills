@@ -1,7 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
-import { prisma } from '@/config/database.js';
-import type { CloudTemplate } from '@/types';
+import { prisma } from '../config/database.js';
+import type { CloudTemplate } from '../types/index.js';
 
 const TEMPLATES_DIR = path.join(process.cwd(), 'templates');
 

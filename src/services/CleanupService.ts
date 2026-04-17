@@ -1,8 +1,8 @@
 import fs from 'fs/promises';
 import path from 'path';
 import schedule from 'node-schedule';
-import { prisma } from '@/config/database.js';
-import { cleanupConfig } from '@/config/app.js';
+import { prisma } from '../config/database.js';
+import { cleanupConfig } from '../config/app.js';
 
 const OUTPUT_DIR = path.join(process.cwd(), 'output');
 

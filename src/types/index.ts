@@ -1,3 +1,7 @@
+import type { SKRSContext2D } from '@napi-rs/canvas';
+
+export type CanvasRenderingContext2D = SKRSContext2D;
+
 export interface TemplateConfig {
   version: string;
   objects: any[];
@@ -45,4 +49,17 @@ export interface RenderTask {
   createdAt: Date;
   completedAt: Date | null;
   expiresAt: Date | null;
+}
+
+export interface RenderTaskResult {
+  taskId: string;
+  templateId: number;
+  status: string;
+  outputUrl: string | null;
+  outputPath: string | null;
+  localEditUrl: string | null;
+  errorMessage: string | null;
+  createdAt: Date;
+  completedAt: Date | null;
+  inputData?: string;
 }

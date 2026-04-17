@@ -1,5 +1,5 @@
 import { createCanvas, loadImage } from '@napi-rs/canvas';
-import type { TemplateConfig, FillData, RenderResult } from '@/types';
+import type { TemplateConfig, FillData, RenderResult, CanvasRenderingContext2D } from '../types/index.js';
 
 export class PosterEngine {
   /**
